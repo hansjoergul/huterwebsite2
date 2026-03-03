@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Huter & Söhne GmbH – Hochbau · Metallbau · Holzbau · Türbau · Bauträger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ─── RESET & BASE ───────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue:       #014791;
+    --hochbau:    #e4022e;
+    --metallbau:  #008bd2;
+    --holzbau:    #f18800;
+    --tuerbau:    #1aa439;
+    --bautraeger: #4A4A4A;
+    --bg:         #f8f9fa;
+    --white:      #ffffff;
+    --text:       #1a1a1a;
+    --text-muted: #6b7280;
+    --transition: 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── HEADER ─────────────────────────────────────────────────── */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(1, 71, 145, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    height: 68px;
+    display: flex;
+    align-items: center;
+    padding: 0 2rem;
+    justify-content: space-between;
+    transition: background var(--transition);
+  }
+
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .logo-mark {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .logo-mark .huter {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.7rem;
+    color: var(--white);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .logo-mark .soehne-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem;
+  }
+
+  .logo-mark .amp {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .logo-mark .soehne {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.88);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Divider + nav pills */
+  .header-divider {
+    width: 1px;
+    height: 32px;
+    background: rgba(255,255,255,0.2);
+    margin: 0 1.75rem;
+    flex-shrink: 0;
+  }
+
+  nav.main-nav {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+  }
+
+  .nav-pill {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.85rem;
+    border-radius: 3px;
+    text-decoration: none;
+    color: rgba(255,255,255,0.7);
+    transition: all 0.2s ease;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+  }
+
+  .nav-pill:hover { color: var(--white); }
+  .nav-pill[data-dept="hochbau"]:hover    { border-color: var(--hochbau);    color: var(--white); }
+  .nav-pill[data-dept="metallbau"]:hover  { border-color: var(--metallbau);  color: var(--white); }
+  .nav-pill[data-dept="holzbau"]:hover    { border-color: var(--holzbau);    color: var(--white); }
+  .nav-pill[data-dept="tuerbau"]:hover    { border-color: var(--tuerbau);    color: var(--white); }
+  .nav-pill[data-dept="bautraeger"]:hover { border-color: var(--bautraeger); color: var(--white); }
+
+  .header-cta {
+    margin-left: auto;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .cta-btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.5rem 1.25rem;
+    background: var(--white);
+    color: var(--blue);
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+  .cta-btn:hover { background: rgba(255,255,255,0.88); transform: translateY(-1px); }
+
+  /* Burger */
+  .burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+  }
+  .burger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+  .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burger.open span:nth-child(2) { opacity: 0; }
+  .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Mobile nav */
+  .mobile-nav {
+    position: fixed;
+    top: 68px; left: 0; right: 0;
+    background: rgba(1, 71, 145, 0.98);
+    backdrop-filter: blur(20px);
+    z-index: 999;
+    padding: 1.5rem 2rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    transform: translateY(-110%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .mobile-nav.open { transform: translateY(0); }
+
+  .mobile-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .mobile-nav-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .mobile-nav-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  /* ─── HERO ACCORDION ─────────────────────────────────────────── */
+  .hero {
+    margin-top: 68px;
+    height: calc(100vh - 68px);
+    min-height: 480px;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-panel {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: flex var(--transition);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .hero-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--panel-color);
+    opacity: 0;
+    transition: opacity var(--transition);
+    z-index: 1;
+  }
+
+  .hero-panel:hover::before { opacity: 0.35; }
+
+  .hero-panel-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(80%) brightness(0.55);
+    transition: filter var(--transition), transform var(--transition);
+    transform: scale(1.04);
+  }
+
+  /* Colored overlay at resting state */
+  .hero-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.1) 60%, transparent 100%);
+    z-index: 2;
+  }
+
+  .hero-panel:hover .hero-panel-bg {
+    filter: grayscale(0%) brightness(0.72);
+    transform: scale(1.0);
+  }
+
+  .hero:has(.hero-panel:hover) .hero-panel:not(:hover) {
+    flex: 0.4;
+  }
+  .hero-panel:hover { flex: 3.2; }
+
+  .hero-panel-content {
+    position: relative;
+    z-index: 3;
+    padding: 2rem 2rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: opacity var(--transition), transform var(--transition);
+  }
+
+  .hero-panel-tag {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--panel-color);
+    padding: 0.25rem 0.7rem;
+    border-radius: 2px;
+    width: fit-content;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity var(--transition), transform var(--transition);
+  }
+
+  .hero-panel:hover .hero-panel-tag {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hero-panel-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(1.4rem, 2.5vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hero-panel-sub {
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.75);
+    max-width: 320px;
+    line-height: 1.5;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease, opacity 0.4s ease;
+    opacity: 0;
+  }
+
+  .hero-panel:hover .hero-panel-sub {
+    max-height: 80px;
+    opacity: 1;
+  }
+
+  .hero-panel-arrow {
+    width: 36px; height: 36px;
+    border: 1.5px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: all var(--transition);
+    margin-top: 0.75rem;
+    width: fit-content;
+    padding: 0.5rem 1rem;
+    border-radius: 3px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .hero-panel:hover .hero-panel-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Vertical label for collapsed panels */
+  .hero-panel-vert {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform: translateX(-50%) translateY(50%) rotate(-90deg);
+    white-space: nowrap;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    z-index: 3;
+    transition: opacity var(--transition);
+    pointer-events: none;
+  }
+  .hero-panel:hover .hero-panel-vert { opacity: 0; }
+
+  /* Accent line */
+  .hero-panel-accent {
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--panel-color);
+    z-index: 3;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform var(--transition);
+  }
+  .hero-panel:hover .hero-panel-accent { transform: scaleY(1); }
+
+  /* Panel colors */
+  .panel-hochbau    { --panel-color: var(--hochbau); }
+  .panel-metallbau  { --panel-color: var(--metallbau); }
+  .panel-holzbau    { --panel-color: var(--holzbau); }
+  .panel-tuerbau    { --panel-color: var(--tuerbau); }
+  .panel-bautraeger { --panel-color: var(--bautraeger); }
+
+  /* Panel backgrounds (using gradient placeholders) */
+  .panel-hochbau    .hero-panel-bg { background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80'); }
+  .panel-metallbau  .hero-panel-bg { background-image: url('https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=1200&q=80'); }
+  .panel-holzbau    .hero-panel-bg { background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80'); }
+  .panel-tuerbau    .hero-panel-bg { background-image: url('https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=1200&q=80'); }
+  .panel-bautraeger .hero-panel-bg { background-image: url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80'); }
+
+  /* ─── SECTION INTRO ──────────────────────────────────────────── */
+  .section-intro {
+    padding: 6rem 2rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+  }
+
+  .section-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--blue);
+  }
+
+  .section-headline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.05;
+    color: var(--text);
+  }
+
+  .section-body {
+    font-size: 0.97rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  /* ─── DIVISION GRID ──────────────────────────────────────────── */
+  .divisions-section {
+    padding: 3rem 2rem 6rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .divisions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: #d1d5db;
+    border: 1.5px solid #d1d5db;
+    overflow: hidden;
+  }
+
+  .division-card {
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    min-height: 320px;
+  }
+
+  .division-card-img {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: #e5e7eb;
+  }
+
+  .division-card-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%) brightness(0.9);
+    transition: filter var(--transition), transform var(--transition);
+    transform: scale(1.04);
+  }
+
+  .division-card:hover .division-card-img img {
+    filter: grayscale(0%) brightness(0.95);
+    transform: scale(1.0);
+  }
+
+  .division-card-accent {
+    position: absolute;
+    left: 0; top: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--card-color);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2;
+  }
+
+  .division-card:hover .division-card-accent {
+    transform: scaleY(1);
+  }
+
+  .division-card-body {
+    padding: 1.5rem 1.5rem 1.5rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    border-top: 1.5px solid #e5e7eb;
+    background: var(--white);
+    transition: background 0.3s ease;
+  }
+
+  .division-card:hover .division-card-body {
+    background: #fcfcfd;
+  }
+
+  .division-card-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--card-color);
+    transition: letter-spacing 0.3s ease;
+  }
+
+  .division-card:hover .division-card-label {
+    letter-spacing: 0.28em;
+  }
+
+  .division-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text);
+    line-height: 1.15;
+  }
+
+  .division-card-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    font-weight: 400;
+    margin-top: 0.25rem;
+  }
+
+  /* Card colors */
+  .card-hochbau    { --card-color: var(--hochbau); }
+  .card-metallbau  { --card-color: var(--metallbau); }
+  .card-holzbau    { --card-color: var(--holzbau); }
+  .card-tuerbau    { --card-color: var(--tuerbau); }
+  .card-bautraeger { --card-color: var(--bautraeger); }
+
+  /* Card images */
+  .card-hochbau    .division-card-img { background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80'); background-size: cover; }
+  .card-metallbau  .division-card-img { background-image: url('https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=600&q=80'); background-size: cover; }
+  .card-holzbau    .division-card-img { background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80'); background-size: cover; }
+  .card-tuerbau    .division-card-img { background-image: url('https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=600&q=80'); background-size: cover; }
+  .card-bautraeger .division-card-img { background-image: url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80'); background-size: cover; }
+
+  .card-bautraeger { grid-column: 1 / -1; flex-direction: row; min-height: 200px; }
+  .card-bautraeger .division-card-img { flex: 1.5; min-height: 200px; }
+  .card-bautraeger .division-card-body {
+    flex: 2;
+    border-top: none;
+    border-left: 1.5px solid #e5e7eb;
+    justify-content: center;
+  }
+  .card-bautraeger .division-card-accent {
+    width: 100%;
+    height: 3px;
+    top: 0; left: 0;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .card-bautraeger:hover .division-card-accent {
+    transform: scaleX(1);
+  }
+
+  /* ─── STATS BAR ──────────────────────────────────────────────── */
+  .stats-bar {
+    background: var(--blue);
+    padding: 3.5rem 2rem;
+  }
+
+  .stats-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 1rem;
+    border-right: 1px solid rgba(255,255,255,0.12);
+  }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .stat-unit {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .stat-label {
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.6);
+    margin-top: 0.4rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ─── LEISTUNGEN ─────────────────────────────────────────────── */
+  .leistungen-section {
+    padding: 6rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .dept-block { margin-bottom: 4rem; }
+
+  .dept-header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--dept-color);
+  }
+
+  .dept-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    background: var(--dept-color);
+    color: var(--white);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .dept-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text);
+  }
+
+  .leistungen-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #e5e7eb;
+  }
+
+  .leistung-card {
+    background: var(--white);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.25s ease;
+  }
+
+  .leistung-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--dept-color);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .leistung-card:hover::before { transform: scaleX(1); }
+  .leistung-card:hover { background: #f9fafb; }
+
+  .leistung-icon {
+    width: 36px; height: 36px;
+    margin-bottom: 1rem;
+    color: var(--dept-color);
+  }
+
+  .leistung-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .leistung-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ─── CONTACT CTA ────────────────────────────────────────────── */
+  .contact-section {
+    background: var(--bg);
+    border-top: 1px solid #e5e7eb;
+    padding: 6rem 2rem;
+  }
+
+  .contact-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .contact-text .section-eyebrow { color: var(--blue); }
+  .contact-text .section-headline { color: var(--text); }
+  .contact-text .section-body { margin-top: 1rem; }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .form-input, .form-select, .form-textarea {
+    border: 1.5px solid #d1d5db;
+    border-radius: 3px;
+    padding: 0.65rem 0.9rem;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color 0.2s ease;
+    outline: none;
+  }
+
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--blue);
+  }
+
+  .form-textarea { resize: vertical; min-height: 100px; }
+
+  .form-dept-select { grid-column: 1 / -1; }
+
+  .submit-btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    align-self: flex-start;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .submit-btn:hover {
+    background: #013b7a;
+    transform: translateY(-1px);
+  }
+  .submit-btn svg { transition: transform 0.2s ease; }
+  .submit-btn:hover svg { transform: translateX(4px); }
+
+  /* ─── FOOTER ─────────────────────────────────────────────────── */
+  footer {
+    background: #0d1929;
+    color: rgba(255,255,255,0.6);
+    padding: 3.5rem 2rem 2rem;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 2rem;
+  }
+
+  .footer-brand .logo-mark .huter { font-size: 1.4rem; }
+  .footer-brand .logo-mark .soehne { font-size: 0.85rem; }
+  .footer-brand p {
+    font-size: 0.82rem;
+    line-height: 1.6;
+    margin-top: 1rem;
+    max-width: 240px;
+  }
+
+  .footer-col-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 1.25rem;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer-links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: color 0.2s ease;
+  }
+
+  .footer-links a::before {
+    content: '';
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--link-color, rgba(255,255,255,0.3));
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+  }
+
+  .footer-links a:hover { color: var(--white); }
+  .footer-links a:hover::before { background: var(--link-color, var(--white)); }
+
+  .link-hochbau    { --link-color: var(--hochbau); }
+  .link-metallbau  { --link-color: var(--metallbau); }
+  .link-holzbau    { --link-color: var(--holzbau); }
+  .link-tuerbau    { --link-color: var(--tuerbau); }
+  .link-bautraeger { --link-color: var(--bautraeger); }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ─── SCROLL REVEAL ──────────────────────────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── RESPONSIVE ─────────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero { height: 60vw; min-height: 400px; }
+
+    nav.main-nav, .header-divider { display: none; }
+    .burger { display: flex; }
+    .cta-btn { display: none; }
+
+    .section-intro { grid-template-columns: 1fr; gap: 1.5rem; }
+    .divisions-grid { grid-template-columns: 1fr 1fr; }
+    .card-bautraeger { grid-column: 1 / -1; }
+
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .stat-item:nth-child(2n) { border-right: none; }
+
+    .leistungen-grid { grid-template-columns: 1fr 1fr; }
+    .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 0 1.25rem; }
+    .hero { flex-direction: column; height: auto; min-height: unset; }
+    .hero-panel { min-height: 120px; flex: 1 !important; }
+    .hero:has(.hero-panel:hover) .hero-panel:not(:hover) { flex: 0.6 !important; }
+    .hero-panel:hover { flex: 3.5 !important; }
+    .hero-panel-title { font-size: 1.2rem; }
+    .divisions-grid { grid-template-columns: 1fr; }
+    .card-bautraeger { flex-direction: column; }
+    .stats-inner { grid-template-columns: 1fr 1fr; }
+    .leistungen-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ─── HEADER ──────────────────────────────────────────────────── -->
+<header>
+  <a class="header-logo" href="#">
+    <div class="logo-mark">
+      <span class="huter">Huter</span>
+      <div class="soehne-row">
+        <span class="amp">&amp;</span>
+        <span class="soehne">Söhne</span>
+      </div>
+    </div>
+  </a>
+
+  <div class="header-divider"></div>
+
+  <nav class="main-nav">
+    <a class="nav-pill" data-dept="hochbau" href="#hochbau">Hochbau</a>
+    <a class="nav-pill" data-dept="metallbau" href="#metallbau">Metallbau</a>
+    <a class="nav-pill" data-dept="holzbau" href="#holzbau">Holzbau</a>
+    <a class="nav-pill" data-dept="tuerbau" href="#tuerbau">Türbau</a>
+    <a class="nav-pill" data-dept="bautraeger" href="#bautraeger">Bauträger</a>
+  </nav>
+
+  <div class="header-cta">
+    <a class="cta-btn" href="#kontakt">Kontakt</a>
+    <button class="burger" id="burger" aria-label="Menü">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ─── MOBILE NAV ───────────────────────────────────────────────── -->
+<div class="mobile-nav" id="mobile-nav">
+  <a class="mobile-nav-item" href="#hochbau">
+    <span class="mobile-nav-dot" style="background:var(--hochbau)"></span>
+    <span class="mobile-nav-label">Hochbau</span>
+  </a>
+  <a class="mobile-nav-item" href="#metallbau">
+    <span class="mobile-nav-dot" style="background:var(--metallbau)"></span>
+    <span class="mobile-nav-label">Metallbau</span>
+  </a>
+  <a class="mobile-nav-item" href="#holzbau">
+    <span class="mobile-nav-dot" style="background:var(--holzbau)"></span>
+    <span class="mobile-nav-label">Holzbau</span>
+  </a>
+  <a class="mobile-nav-item" href="#tuerbau">
+    <span class="mobile-nav-dot" style="background:var(--tuerbau)"></span>
+    <span class="mobile-nav-label">Türbau &amp; Tischlerei</span>
+  </a>
+  <a class="mobile-nav-item" href="#bautraeger">
+    <span class="mobile-nav-dot" style="background:var(--bautraeger)"></span>
+    <span class="mobile-nav-label">Bauträger</span>
+  </a>
+  <a class="mobile-nav-item" href="#kontakt" style="border-bottom:none;">
+    <span class="mobile-nav-dot" style="background:var(--blue)"></span>
+    <span class="mobile-nav-label">Kontakt</span>
+  </a>
+</div>
+
+<!-- ─── HERO ACCORDION ───────────────────────────────────────────── -->
+<section class="hero" id="hero">
+
+  <div class="hero-panel panel-hochbau">
+    <div class="hero-panel-bg"></div>
+    <div class="hero-panel-accent"></div>
+    <span class="hero-panel-vert">Hochbau</span>
+    <div class="hero-panel-content">
+      <span class="hero-panel-tag">Sparte I</span>
+      <h2 class="hero-panel-title">Hochbau</h2>
+      <p class="hero-panel-sub">Massivbau, Stahlbeton &amp; Schlüsselfertigbau – präzise ausgeführt, termingerecht geliefert.</p>
+      <span class="hero-panel-arrow">Mehr erfahren →</span>
+    </div>
+  </div>
+
+  <div class="hero-panel panel-metallbau">
+    <div class="hero-panel-bg"></div>
+    <div class="hero-panel-accent"></div>
+    <span class="hero-panel-vert">Metallbau</span>
+    <div class="hero-panel-content">
+      <span class="hero-panel-tag">Sparte II</span>
+      <h2 class="hero-panel-title">Metallbau</h2>
+      <p class="hero-panel-sub">Stahlkonstruktionen, Fassaden &amp; Balkone – Stahl als gestaltetes Handwerk.</p>
+      <span class="hero-panel-arrow">Mehr erfahren →</span>
+    </div>
+  </div>
+
+  <div class="hero-panel panel-holzbau">
+    <div class="hero-panel-bg"></div>
+    <div class="hero-panel-accent"></div>
+    <span class="hero-panel-vert">Holzbau</span>
+    <div class="hero-panel-content">
+      <span class="hero-panel-tag">Sparte III</span>
+      <h2 class="hero-panel-title">Holzbau</h2>
+      <p class="hero-panel-sub">Dachstuhl, Zimmerei &amp; Holzrahmenbau – traditionelles Handwerk, moderner Standard.</p>
+      <span class="hero-panel-arrow">Mehr erfahren →</span>
+    </div>
+  </div>
+
+  <div class="hero-panel panel-tuerbau">
+    <div class="hero-panel-bg"></div>
+    <div class="hero-panel-accent"></div>
+    <span class="hero-panel-vert">Türbau</span>
+    <div class="hero-panel-content">
+      <span class="hero-panel-tag">Sparte IV</span>
+      <h2 class="hero-panel-title">Türbau &amp; Tischler</h2>
+      <p class="hero-panel-sub">Maßgefertigte Türen, Innenausbau &amp; Tischlerei aus einer Hand.</p>
+      <span class="hero-panel-arrow">Mehr erfahren →</span>
+    </div>
+  </div>
+
+  <div class="hero-panel panel-bautraeger">
+    <div class="hero-panel-bg"></div>
+    <div class="hero-panel-accent"></div>
+    <span class="hero-panel-vert">Bauträger</span>
+    <div class="hero-panel-content">
+      <span class="hero-panel-tag">Sparte V</span>
+      <h2 class="hero-panel-title">Bauträger</h2>
+      <p class="hero-panel-sub">Projektentwicklung &amp; Immobilien – von der Planung zur Übergabe.</p>
+      <span class="hero-panel-arrow">Mehr erfahren →</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- ─── INTRO TEXT ───────────────────────────────────────────────── -->
+<div class="section-intro">
+  <div class="reveal">
+    <div class="section-eyebrow">Huter &amp; Söhne GmbH</div>
+    <h2 class="section-headline">Fünf Sparten.<br>Eine Tradition.</h2>
+  </div>
+  <div class="reveal reveal-delay-1">
+    <p class="section-body">Seit Generationen steht Huter &amp; Söhne für handwerkliche Präzision und verlässliche Partnerschaft. Unsere fünf Sparten – vom Hochbau über Metallbau und Holzbau bis zu Türbau &amp; Tischlerei und Bauträger – greifen wie ein Uhrwerk ineinander und garantieren Bauqualität aus einer Hand.</p>
+  </div>
+</div>
+
+<!-- ─── DIVISION CARDS ───────────────────────────────────────────── -->
+<div class="divisions-section">
+  <div class="divisions-grid reveal">
+    <div class="division-card card-hochbau" id="hochbau">
+      <div class="division-card-img"></div>
+      <div class="division-card-accent"></div>
+      <div class="division-card-body">
+        <span class="division-card-label">Sparte I</span>
+        <h3 class="division-card-title">Hochbau</h3>
+        <p class="division-card-desc">Stahlbeton, Mauerwerk &amp; Schlüsselfertigbau für Wohn- und Gewerbeprojekte.</p>
+      </div>
+    </div>
+
+    <div class="division-card card-metallbau" id="metallbau">
+      <div class="division-card-img"></div>
+      <div class="division-card-accent"></div>
+      <div class="division-card-body">
+        <span class="division-card-label">Sparte II</span>
+        <h3 class="division-card-title">Metallbau</h3>
+        <p class="division-card-desc">Stahltreppen, Balkone, Fassaden &amp; Konstruktionen – präzise gefertigt.</p>
+      </div>
+    </div>
+
+    <div class="division-card card-holzbau" id="holzbau">
+      <div class="division-card-img"></div>
+      <div class="division-card-accent"></div>
+      <div class="division-card-body">
+        <span class="division-card-label">Sparte III</span>
+        <h3 class="division-card-title">Holzbau</h3>
+        <p class="division-card-desc">Dachstühle, Zimmerei &amp; Holzrahmenbau mit generationserprobtem Know-how.</p>
+      </div>
+    </div>
+
+    <div class="division-card card-tuerbau" id="tuerbau">
+      <div class="division-card-img"></div>
+      <div class="division-card-accent"></div>
+      <div class="division-card-body">
+        <span class="division-card-label">Sparte IV</span>
+        <h3 class="division-card-title">Türbau &amp; Tischler</h3>
+        <p class="division-card-desc">Maßanfertigungen, Innenausbau &amp; Tischlerei – individuell und robust.</p>
+      </div>
+    </div>
+
+    <div class="division-card card-bautraeger" id="bautraeger">
+      <div class="division-card-img"></div>
+      <div class="division-card-accent"></div>
+      <div class="division-card-body">
+        <span class="division-card-label">Sparte V</span>
+        <h3 class="division-card-title">Bauträger</h3>
+        <p class="division-card-desc">Wir entwickeln, planen und realisieren Immobilienprojekte – von der Grundstücksbewertung bis zur Übergabe. Sicherheit durch Erfahrung, Substanz durch Handwerk.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── STATS BAR ────────────────────────────────────────────────── -->
+<section class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <div class="stat-num">60<span class="stat-unit">+</span></div>
+      <div class="stat-label">Jahre Erfahrung</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Fachsparten</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <div class="stat-num">120<span class="stat-unit">+</span></div>
+      <div class="stat-label">Mitarbeiter</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Projekte realisiert</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LEISTUNGEN ───────────────────────────────────────────────── -->
+<section class="leistungen-section">
+  <div class="reveal">
+    <div class="section-eyebrow">Unser Leistungskatalog</div>
+    <h2 class="section-headline" style="margin-bottom:3rem">Was wir bauen.</h2>
+  </div>
+
+  <!-- Hochbau -->
+  <div class="dept-block reveal" style="--dept-color:var(--hochbau)">
+    <div class="dept-header">
+      <span class="dept-badge">Hochbau</span>
+      <span class="dept-title">Massivbau &amp; Schlüsselfertigbau</span>
+    </div>
+    <div class="leistungen-grid">
+      <div class="leistung-card">
+        <svg class="leistung-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"/></svg>
+        <div class="leistung-title">Wohnbau</div>
+        <div class="leistung-desc">Ein- &amp; Mehrfamilienhäuser, Wohnanlagen in Massivbauweise.</div>
+      </div>
+      <div class="leistung-card">
+        <svg class="leistung-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="20" height="15" rx="1"/><path d="M2 10h20M8 6V3M16 6V3"/></svg>
+        <div class="leistung-title">Gewerbebau</div>
+        <div class="leistung-desc">Bürogebäude, Hallen &amp; Gewerbeimmobilien nach Maß.</div>
+      </div>
+      <div class="leistung-card">
+        <svg class="leistung-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <div class="leistung-title">Betonarbeiten</div>
+        <div class="leistung-desc">Stahlbeton, Decken, Fundamente &amp; Schalungsarbeiten.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Metallbau -->
+  <div class="dept-block reveal reveal-delay-1" style="--dept-color:var(--metallbau)">
+    <div class="dept-header">
+      <span class="dept-badge">Metallbau</span>
+      <span class="dept-title">Stahl &amp; Fassade</span>
+    </div>
+    <div class="leistungen-grid">
+      <div class="leistung-card">
+        <svg class="leistung-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16M4 12h16M4 19h16M9 5v14M15 5v14"/></svg>
+        <div class="leistung-title">Stahlkonstruktionen</div>
+        <div class="leistung-desc">Tragwerke, Überdachungen &amp; Sonderkonstruktionen in Stahl.</div>
+      </div>
+      <div class="leistung-card">
+        <svg class="leistung-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <div class="leistung-title">Balkone &amp; Geländer</div>
+        <div class="leistung-desc">Maßgefertigte Stahlbalkone, Treppen &amp; Sicherheitsgeländer.</div>
+      </div>
+      <div class="leistung-card">
+        <svg class="leistung-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="1"/><path d="M8 3v18M16 3v18M2 9h20M2 15h20"/></svg>
+        <div class="leistung-title">Fassadensysteme</div>
+        <div class="leistung-desc">Metall-Fassaden, Verkleidungen &amp; vorgehängte Systeme.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Holzbau -->
+  <div class="dept-block reveal reveal-delay-2" style="--dept-color:var(--holzbau)">
+    <div class="dept-header">
+      <span class="dept-badge">Holzbau</span>
+      <span class="dept-title">Zimmerei &amp; Dachstuhl</span>
+    </div>
+    <div class="leistungen-grid">
+      <div class="leistung-card">
+        <svg class="leistung-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12L12 3l9 9M5 10v10h14V10"/></svg>
+        <div class="leistung-title">Dachstühle</div>
+        <div class="leistung-desc">Pfetten-, Sparren- &amp; Kehlbalkendächer nach statischen Vorgaben.</div>
+      </div>
+      <div class="leistung-card">
+        <svg class="leistung-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3v18M19 3v18M5 12h14M5 7h14M5 17h14"/></svg>
+        <div class="leistung-title">Holzrahmenbau</div>
+        <div class="leistung-desc">Energieeffiziente Holzrahmenbauten für Wohn- &amp; Gewerbeprojekte.</div>
+      </div>
+      <div class="leistung-card">
+        <svg class="leistung-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22V8M8 12l4-4 4 4M4 20h16"/></svg>
+        <div class="leistung-title">Terrassenbau</div>
+        <div class="leistung-desc">Holzterrassen, Pergolen &amp; Carports nach Kundenwunsch.</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ─── CONTACT ──────────────────────────────────────────────────── -->
+<section class="contact-section" id="kontakt">
+  <div class="contact-inner">
+    <div class="contact-text reveal">
+      <div class="section-eyebrow">Kontakt aufnehmen</div>
+      <h2 class="section-headline">Bereit für Ihr Projekt?</h2>
+      <p class="section-body">Sprechen Sie uns an. Unser Team berät Sie persönlich – ohne Umwege, ohne Warteschleifen. Einfach solides Handwerk auf Augenhöhe.</p>
+      <div style="margin-top:2rem;display:flex;flex-direction:column;gap:0.75rem;">
+        <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.9rem;color:var(--text-muted)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          +43 (0)512 000 000
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.9rem;color:var(--text-muted)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          office@huter-soehne.at
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal reveal-delay-1">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Vorname</label>
+          <input type="text" class="form-input" placeholder="Max">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nachname</label>
+          <input type="text" class="form-input" placeholder="Mustermann">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">E-Mail</label>
+        <input type="email" class="form-input" placeholder="max@beispiel.at">
+      </div>
+      <div class="form-group form-dept-select">
+        <label class="form-label">Betreffende Sparte</label>
+        <select class="form-select">
+          <option value="">Bitte wählen …</option>
+          <option value="hochbau">Hochbau</option>
+          <option value="metallbau">Metallbau</option>
+          <option value="holzbau">Holzbau</option>
+          <option value="tuerbau">Türbau &amp; Tischler</option>
+          <option value="bautraeger">Bauträger</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nachricht</label>
+        <textarea class="form-textarea" placeholder="Beschreiben Sie Ihr Vorhaben …"></textarea>
+      </div>
+      <button class="submit-btn">
+        Anfrage senden
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ───────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo-mark">
+        <span class="huter">Huter</span>
+        <div class="soehne-row">
+          <span class="amp">&amp;</span>
+          <span class="soehne">Söhne</span>
+        </div>
+      </div>
+      <p>Seit Generationen steht unser Name für handwerkliche Präzision, Verlässlichkeit und Qualität am Bau.</p>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Sparten</div>
+      <ul class="footer-links">
+        <li><a href="#hochbau" class="link-hochbau">Hochbau</a></li>
+        <li><a href="#metallbau" class="link-metallbau">Metallbau</a></li>
+        <li><a href="#holzbau" class="link-holzbau">Holzbau</a></li>
+        <li><a href="#tuerbau" class="link-tuerbau">Türbau &amp; Tischler</a></li>
+        <li><a href="#bautraeger" class="link-bautraeger">Bauträger</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Unternehmen</div>
+      <ul class="footer-links">
+        <li><a href="#">Über uns</a></li>
+        <li><a href="#">Referenzen</a></li>
+        <li><a href="#">Karriere</a></li>
+        <li><a href="#">News</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Rechtliches</div>
+      <ul class="footer-links">
+        <li><a href="#">Impressum</a></li>
+        <li><a href="#">Datenschutz</a></li>
+        <li><a href="#">AGB</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 Huter &amp; Söhne GmbH · Alle Rechte vorbehalten</span>
+    <span>Mit Sorgfalt entwickelt.</span>
+  </div>
+</footer>
+
+<script>
+  // ─── BURGER MENU ─────────────────────────────────────────────────
+  const burger = document.getElementById('burger');
+  const mobileNav = document.getElementById('mobile-nav');
+
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    mobileNav.classList.toggle('open');
+  });
+
+  mobileNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      burger.classList.remove('open');
+      mobileNav.classList.remove('open');
+    });
+  });
+
+  // ─── SCROLL REVEAL ────────────────────────────────────────────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ─── HEADER SCROLL STATE ──────────────────────────────────────────
+  window.addEventListener('scroll', () => {
+    const header = document.querySelector('header');
+    if (window.scrollY > 40) {
+      header.style.background = 'rgba(1, 71, 145, 0.99)';
+    } else {
+      header.style.background = 'rgba(1, 71, 145, 0.96)';
+    }
+  });
+</script>
+</body>
+</html>
